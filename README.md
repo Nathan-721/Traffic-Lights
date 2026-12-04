@@ -39,4 +39,18 @@ Traffic_Light_switch = customtkinter.CTkSwitch(Traffic_frame, text="off/on:Traff
 Traffic_Light_switch.grid(row=1, column=1, padx=20, pady=20)
 
 #-------------------------------------------------------------------------------------------------------------------
+
+#Traffic Light Control
+if Traffic_Light_switch_var.get() == "on":
+    payload = {"message": "Traffic Lights are ON"}
+    
+    requests.post(SERVER, data=payload)
+    print("Sent: Traffic Lights are ON")
+
+elif Traffic_Light_switch_var.get() == "off":
+    payload = { "message": "Traffic Lights are OFF"}
+
+    requests.post(SERVER, data=payload)
+    print("Sent: Traffic Lights are OFF")
+
 app.mainloop()
