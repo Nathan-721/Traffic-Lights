@@ -28,26 +28,15 @@ Traffic_frame = customtkinter.CTkFrame(app)
 Traffic_frame.grid(padx=20, pady=20)
 #---------------------------------------------------
 
-# SegmentedButton
-def Traffic_Lights_segmented_button_callback(value):
-    print("segmented button clicked:", value)
+#switch
+def switch_event():
+    print("switch toggled, current value:", Traffic_Light_switch_var.get())
 
-Traffic_Lights_segemented_button_var = customtkinter.StringVar(value="green")
-Traffic_Lights_segemented_button = customtkinter.CTkSegmentedButton(Traffic_frame, values=["green", "yellow", "red"],
-                                                     command=Traffic_Lights_segmented_button_callback,
-                                                     variable=Traffic_Lights_segemented_button_var)
+Traffic_Light_switch_var = customtkinter.StringVar(value="on")
+Traffic_Light_switch = customtkinter.CTkSwitch(Traffic_frame, text="off/on:Traffic Lights", command=switch_event,
+                                 variable=Traffic_Light_switch_var, onvalue="on", offvalue="off")
 
-Traffic_Lights_segemented_button.grid(row=1, column=0, padx=5, pady=5)
+Traffic_Light_switch.grid(row=1, column=1, padx=20, pady=20)
 
-#-------------------------------------------------------------------------------------------------------------
-
-# Traffic_slider
-def Traffic_slider_event(value):
-    print(value)
-
-Traffic_slider = customtkinter.CTkSlider(Traffic_frame, from_=0, to=100, command=Traffic_slider_event)
-Traffic_slider.grid(row=2, column=0, padx=5, pady=5)
-
-
-
+#-------------------------------------------------------------------------------------------------------------------
 app.mainloop()
