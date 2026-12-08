@@ -52,5 +52,8 @@ elif Traffic_Light_switch_var.get() == "off":
 
     requests.post(SERVER, data=payload)
     print("Sent: Traffic Lights are OFF")
-
+else:
+    payload = {"message": "Traffic Lights are out of order"}
+    requests.post(SERVER, data=payload)
+    
 app.mainloop()
