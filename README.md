@@ -3,7 +3,7 @@ import customtkinter
 # SERVER
 import requests
 
-SERVER = "http://10.135.4.13:5000/"
+SERVER = "http://10.135.3.160:5550/"
 
 #------------------------------------------------------------
 
