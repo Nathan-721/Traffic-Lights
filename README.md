@@ -3,11 +3,11 @@ import customtkinter
 # SERVER
 import requests
 
-SERVER = "http://10.135.3.160:5550/"
+SERVER = "http://10.135.3.160:5550/post"
 
 #------------------------------------------------------------
 
-# winddow
+# window
 customtkinter.set_appearance_mode("dark")
 customtkinter.set_default_color_theme("green")
 
@@ -60,6 +60,10 @@ Traffic_button.grid(row=2, column=1, padx=20, pady=20)
 #switch
 def switch_event():
     print("switch toggled, current value:", Traffic_Light_switch_var.get())
+    payload = {"message": f"Traffic Lights are {Traffic_Light_switch_var.get().upper()}"}
+    requests.post(SERVER, data=payload)
+
+    # THIS IS WHERE EVERYTHING HAPPENS WHEN YOU PRESS THE SWITCH, YOU CAN ADD YOUR LOGIC HERE TO CONTROL THE TRAFFIC LIGHTS BASED ON THE SWITCH STATE
 
 Traffic_Light_switch_var = customtkinter.StringVar(value="on")
 Traffic_Light_switch = customtkinter.CTkSwitch(Traffic_frame, text="off/on:Traffic Lights", command=switch_event,
@@ -67,27 +71,7 @@ Traffic_Light_switch = customtkinter.CTkSwitch(Traffic_frame, text="off/on:Traff
 
 Traffic_Light_switch.grid(row=1, column=1, padx=20, pady=20)
 
-#-------------------------------------------------------------------------------------------------------------------
 
-Bridge_is_up = False
-Bridge_is_down = True
-
-if True == Bridge_is_down.get():
-    payload = {"message":"green Light is on"}
-    requests.post(SERVER, data=payload)
-    print("sent: green Light is on")
-
-elif True == Bridge_is_up.get():
-    payload = {"message":"red light in on"}
-    requests.post(SERVER, data=payload)
-    print("sent: red light in on")
-
-else:
-    payload = {"message":"yellow light is on"}
-    requests.post(SERVER, data=payload)
-    print("sent: yellow light is on")
-
-#-------------------------------------------------------------------------------------------------------------------
 
 #Traffic Light Control
 if Traffic_Light_switch_var.get() == "on":
