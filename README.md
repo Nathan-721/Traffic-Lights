@@ -34,29 +34,14 @@ def bridge_optionmenu_callback(choice):
     print("optionmenu dropdown clicked:", choice)
 
 bridge_optionmenu_var = customtkinter.StringVar(value="bridge status")
-bridge_optionmenu = customtkinter.CTkOptionMenu(Traffic_frame,values=["up", "down", "yellow"],
+bridge_optionmenu = customtkinter.CTkOptionMenu(Traffic_frame,values=["up", "down"],
                                          command=bridge_optionmenu_callback,
                                          variable=bridge_optionmenu_var)
 bridge_optionmenu.grid(row=1, column=1, padx=20, pady=20)
 
 
 #------------------------------------------------------------------------
-#button
 
-def button_event():
-    if bridge_optionmenu_var.get() == "down":
-        print("green light is on")
-
-    elif bridge_optionmenu_var.get() == "up":
-        print("red light is on")
-
-    else:
-        print("yellow light is on")
-
-Traffic_button = customtkinter.CTkButton(Traffic_frame, text="Update", command=button_event)
-Traffic_button.grid(row=2, column=1, padx=20, pady=20)
-
-#----------------------------------------------------------------------------------------------------------------
 #switch
 def switch_event():
     print("switch toggled, current value:", Traffic_Light_switch_var.get())
@@ -69,7 +54,7 @@ Traffic_Light_switch_var = customtkinter.StringVar(value="on")
 Traffic_Light_switch = customtkinter.CTkSwitch(Traffic_frame, text="off/on:Traffic Lights", command=switch_event,
                                  variable=Traffic_Light_switch_var, onvalue="on", offvalue="off")
 
-Traffic_Light_switch.grid(row=1, column=1, padx=20, pady=20)
+Traffic_Light_switch.grid(row=2, column=1, padx=20, pady=20)
 
 
 
