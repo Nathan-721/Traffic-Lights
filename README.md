@@ -1,4 +1,5 @@
 import customtkinter
+import time
 
 # SERVER
 import requests
@@ -51,7 +52,7 @@ def switch_event():
     # THIS IS WHERE EVERYTHING HAPPENS WHEN YOU PRESS THE SWITCH, YOU CAN ADD YOUR LOGIC HERE TO CONTROL THE TRAFFIC LIGHTS BASED ON THE SWITCH STATE
 
 Traffic_Light_switch_var = customtkinter.StringVar(value="on")
-Traffic_Light_switch = customtkinter.CTkSwitch(Traffic_frame, text="off/on:Traffic Lights", command=switch_event,
+Traffic_Light_switch = customtkinter.CTkSwitch(Traffic_frame, text="off/on: red/green Lights", command=switch_event,
                                  variable=Traffic_Light_switch_var, onvalue="on", offvalue="off")
 
 Traffic_Light_switch.grid(row=2, column=1, padx=20, pady=20)
@@ -60,16 +61,37 @@ Traffic_Light_switch.grid(row=2, column=1, padx=20, pady=20)
 
 #Traffic Light Control
 if Traffic_Light_switch_var.get() == "on":
-    payload = {"message": "Traffic Lights are ON"}
+    payload = {"message": "green Lights are ON", 
+               "bridge_status": bridge_optionmenu_var.get(), 
+               "traffic_light_status": Traffic_Light_switch_var.get()
+               }
+    requests.post(SERVER, data=payload)
+
+    time.sleep(1)  # Simulate some processing time
+    payload = {"bridge_status": bridge_optionmenu_var.get()}
     
     requests.post(SERVER, data=payload)
-    print("Sent: Traffic Lights are ON")
+    time.sleep(1)  # Simulate some processing time
+    print("Sent: green Lights are ON")
+
 
 elif Traffic_Light_switch_var.get() == "off":
-    payload = { "message": "Traffic Lights are OFF"}
+    payload = { "message": "red Lights are OFF", 
+                   "bridge_status": bridge_optionmenu_var.get(), 
+                   "traffic_light_status": Traffic_Light_switch_var.get()
+                   }
+
+    time.sleep(1)  # Simulate some processing time
+    payload = {"bridge_status": bridge_optionmenu_var.get()}
 
     requests.post(SERVER, data=payload)
-    print("Sent: Traffic Lights are OFF")
+    time.sleep(1)  # Simulate some processing time
+    print("Sent: yellow Lights are OFF")
+
+    requests.post(SERVER, data=payload)
+    time.sleep(1)  # Simulate some processing time
+    print("Sent: red Lights are OFF")
+
 else:
     payload = {"message": "Traffic Lights are out of order"}
     requests.post(SERVER, data=payload)
