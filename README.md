@@ -41,59 +41,79 @@ bridge_optionmenu = customtkinter.CTkOptionMenu(Traffic_frame,values=["up", "dow
 bridge_optionmenu.grid(row=1, column=1, padx=20, pady=20)
 
 
+def master_post_function():
+
+    if Traffic_Light_switch_var.get() == "off":
+        print("Traffic Lights are OFF, cannot update lights")
+
+    elif Traffic_Light_switch_var.get() == "on":    # lights
+        if bridge_optionmenu_var.get() == "down":
+            time.sleep(1)  # Simulate some processing time
+            payload = {"message": "lights are red"}
+            requests.post(SERVER, data=payload)
+
+            time.sleep(3)  # Simulate some processing time
+            payload = {"message": "lights are green"}
+            requests.post(SERVER, data=payload)
+
+
+        elif bridge_optionmenu_var.get() == "up":
+            time.sleep(1)  # Simulate some processing time
+            payload = {"message": "lights are yellow"}
+            requests.post(SERVER, data=payload)
+
+            time.sleep(5)  # Simulate some processing time
+            payload = {"message": "lights are red"}
+            requests.post(SERVER, data=payload)
+
+            time.sleep(5)  # Simulate some processing time
+            payload = {"message": "red lights are blinking"}
+            requests.post(SERVER, data=payload)
+
+        else:
+            payload = {"message": "lights are out of order"}
+            requests.post(SERVER, data=payload)
+        
+
+#-------------------------------------------------------------------------------------
+
+# update button
+
+def update_button_event():
+    master_post_function()
+
+update_button = customtkinter.CTkButton(Traffic_frame, text="Update Lights", command=update_button_event)
+
+update_button.grid(row=2, column=1, padx=20, pady=20)
+
+
 #------------------------------------------------------------------------
 
-#switch
+# switch
 def switch_event():
     print("switch toggled, current value:", Traffic_Light_switch_var.get())
     payload = {"message": f"Traffic Lights are {Traffic_Light_switch_var.get().upper()}"}
     requests.post(SERVER, data=payload)
 
-    # THIS IS WHERE EVERYTHING HAPPENS WHEN YOU PRESS THE SWITCH, YOU CAN ADD YOUR LOGIC HERE TO CONTROL THE TRAFFIC LIGHTS BASED ON THE SWITCH STATE
+Traffic_Light_switch_var = customtkinter.StringVar(value="off")
+Traffic_Light_switch = customtkinter.CTkSwitch(Traffic_frame, text="off/on: Traffic Lights", command=switch_event,
+                                 variable=Traffic_Light_switch_var, onvalue="on", offvalue="off")
 
-Traffic_Light_switch_var = customtkinter.StringVar(value="green")
-Traffic_Light_switch = customtkinter.CTkSwitch(Traffic_frame, text="red/green: Traffic Lights", command=switch_event,
-                                 variable=Traffic_Light_switch_var, onvalue="green", offvalue="red")
-
-Traffic_Light_switch.grid(row=2, column=1, padx=20, pady=20)
+Traffic_Light_switch.grid(row=3, column=1, padx=20, pady=20)
 
 
-
-#Traffic Light Control
-if Traffic_Light_switch_var.get() == "green":
-    payload = {"message": "Traffic Lights are green", 
-               "bridge_status": bridge_optionmenu_var.get(), 
-               "traffic_light_status": Traffic_Light_switch_var.get()
-               }
+if Traffic_Light_switch_var.get() == "on":
+    payload = {"message": "Traffic Lights are ON"}
     requests.post(SERVER, data=payload)
 
-    time.sleep(1)  # Simulate some processing time
-    payload = {"bridge_status": bridge_optionmenu_var.get()}
-    
+elif Traffic_Light_switch_var.get() == "off":
+    payload = {"message": "Traffic Lights are OFF"}
     requests.post(SERVER, data=payload)
-    time.sleep(1)  # Simulate some processing time
-    print("Sent: Traffic Lights are green")
-
-
-elif Traffic_Light_switch_var.get() == "red":
-    payload = { "message": "Traffic Lights are red", 
-                   "bridge_status": bridge_optionmenu_var.get(), 
-                   "traffic_light_status": Traffic_Light_switch_var.get()
-                   }
-
-    time.sleep(1)  # Simulate some processing time
-    payload = {"bridge_status": bridge_optionmenu_var.get()}
-
-    requests.post(SERVER, data=payload)
-    time.sleep(1)  # Simulate some processing time
-    print("Sent: Traffic Lights are yellow")
-
-    requests.post(SERVER, data=payload)
-    time.sleep(1)  # Simulate some processing time
-    print("Sent: Traffic Lights are red")
 
 else:
     payload = {"message": "Traffic Lights are out of order"}
     requests.post(SERVER, data=payload)
-    
+
+
+
 app.mainloop()
